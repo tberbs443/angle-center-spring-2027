@@ -1,0 +1,45 @@
+// Set this to the deployed count-only Apps Script web app's /exec URL.
+const interestCountEndpoint = '';
+
+async function refreshInterestCount() {
+  const labels = document.querySelectorAll('[data-interest-label]');
+  const dates = document.querySelectorAll('[data-interest-as-of]');
+  const meter = document.querySelector('[data-interest-meter]');
+  try {
+    const response = await fetch(interestCountEndpoint, {
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error('The response count is unavailable.');
+
+    const { count } = await response.json();
+    if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid response count.');
+
+    for (const element of document.querySelectorAll('[data-interest-count]')) {
+      element.textContent = count;
+    }
+    for (const label of labels) label.textContent = 'interest forms · Google Sheets';
+    for (const date of dates) date.textContent = '';
+
+    if (meter) {
+      meter.setAttribute('aria-label', count + ' sign-ups. Last year: 40. Target: 50 to 60 by late January.');
+      meter.querySelector('.fill').style.width = Math.min(count / 60 * 100, 100) + '%';
+      meter.querySelector('[data-interest-meter-label]').textContent = count + ' sign-ups';
+    }
+  } catch {
+    for (const label of labels) label.textContent = 'interest forms · last available count';
+    for (const date of dates) date.textContent = '(last available count)';
+    if (meter) meter.querySelector('[data-interest-meter-label]').textContent =
+      document.querySelector('[data-interest-count]').textContent + ' last available';
+  }
+}
+
+if (interestCountEndpoint) {
+  async function pollInterestCount() {
+    await refreshInterestCount();
+    setTimeout(pollInterestCount, 60000);
+  }
+
+  pollInterestCount();
+}
