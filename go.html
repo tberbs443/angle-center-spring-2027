@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting… | Angle Center</title>
+<link rel="stylesheet" href="styles.css">
+<script src="calendar-config.js"></script>
+</head>
+<body>
+<div class="wrap" style="padding: 48px 20px; text-align: center;">
+  <p class="org" style="color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;">The Angle Center · Endicott College</p>
+  <h1 style="font-family: var(--font-display); margin: 8px 0 12px;">Opening…</h1>
+  <p><a id="fallback-link" href="dashboard.html">Continue</a></p>
+</div>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const rawCode = params.get('c') || params.get('src') || 'direct';
+  const code = rawCode.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80) || 'direct';
+  const rawTo = params.get('to') || 'dashboard.html';
+  const safeDest = d => (/^https:\/\//i.test(d) || (/^[^/\\]/.test(d) && !/^[a-zA-Z]+:/.test(d))) ? d : 'dashboard.html';
+  let dest = safeDest(rawTo);
+  document.getElementById('fallback-link').href = dest;
+
+  const ua = navigator.userAgent || '';
+  const device = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'mobile' : 'desktop';
+
+  const cfg = window.calendarConfig;
+  if (!cfg || !cfg.url || !cfg.key) {
+    location.replace(dest);
+    return;
+  }
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 1800);
+  fetch(cfg.url + '/rest/v1/rpc/record_qr_scan', {
+    method: 'POST',
+    headers: {
+      'apikey': cfg.key,
+      'Authorization': 'Bearer ' + cfg.key,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ p_code: code, p_destination: dest, p_device: device }),
+    signal: ctrl.signal,
+    keepalive: true
+  })
+    .then(r => r.ok ? r.json() : null)
+    .then(resolved => {
+      if (typeof resolved === 'string' && resolved) dest = safeDest(resolved);
+    })
+    .catch(() => {})
+    .finally(() => {
+      clearTimeout(timer);
+      location.replace(dest);
+    });
+})();
+</script>
+</body>
+</html>
