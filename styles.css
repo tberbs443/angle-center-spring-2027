@@ -298,6 +298,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
   border-color: var(--accent);
   color: var(--accent);
 }
+.home-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--mast-ink);
+  border-color: var(--accent);
+}
+.subpage-back {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  justify-self: start;
+}
+.subpage-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .home-main { gap: 24px; }
 .strip--even { grid-template-columns: repeat(3, 1fr); }
