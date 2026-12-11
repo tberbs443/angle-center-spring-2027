@@ -1,10 +1,6 @@
 function doGet() {
   const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID')
-    || (SpreadsheetApp.getActiveSpreadsheet() && SpreadsheetApp.getActiveSpreadsheet().getId());
-  if (!spreadsheetId) {
-    throw new Error('SPREADSHEET_ID is missing. Add it under Project Settings → Script Properties.');
-  }
-
+    || '1iEPhZ3DtPShHYhKJY9UVaB5XUrHnzLrK7WRoI9do5oQ';
   const range = "'Form Responses 1'!A:Z";
   const rows = Sheets.Spreadsheets.Values.get(spreadsheetId, range).values || [];
   const headers = (rows[0] || []).map(h => String(h || '').trim());
@@ -13,7 +9,7 @@ function doGet() {
   }
 
   const findCol = (patterns) => headers.findIndex(h => patterns.some(p => p.test(h)));
-  const nameCol = findCol([/^(full\s*)?name$/i, /student\s*name/i, /^who/i]);
+  const nameCol = findCol([/what is your name/i, /^(full\s*)?name$/i, /student\s*name/i, /\bname\b/i]);
   const yearCol = findCol([/year/i, /class/i, /major/i]);
   const ideaCol = findCol([/idea/i, /business/i, /pitch/i, /venture/i, /concept/i, /description/i]);
 
