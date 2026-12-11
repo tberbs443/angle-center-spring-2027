@@ -270,26 +270,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 .mast--compact .program-nav { margin-top: 14px; }
 
 .home-nav {
-  background: var(--card);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 .home-nav .wrap {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 28px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  gap: 10px 14px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--line);
 }
 .home-nav a {
+  display: inline-flex;
+  align-items: center;
+  background: var(--card);
   color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
-  padding: 2px 0;
+  padding: 8px 16px;
+  transition: border-color 140ms ease, color 140ms ease;
 }
-.home-nav a:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 4px; }
+.home-nav a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 
 .home-main { gap: 24px; }
 .strip--even { grid-template-columns: repeat(3, 1fr); }
