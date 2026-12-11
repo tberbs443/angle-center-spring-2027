@@ -7,6 +7,9 @@ const ANGLE_EXISTING = {
   'spark': 'a4b2adf9249a457dbbf6d244d4e8dc43'
 };
 function installAngleCalendarSync() {
+  if (!PropertiesService.getScriptProperties().getProperty('ANGLE_SYNC_URL') && typeof angleConfigure === 'function') {
+    angleConfigure();
+  }
   syncAngleCalendar(); // Verify access and perform first sync before installing the timer.
   const triggers = ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'syncAngleCalendar');
   if (!triggers.length) ScriptApp.newTrigger('syncAngleCalendar').timeBased().everyMinutes(5).create();
