@@ -29,6 +29,31 @@ function forwardDashboardAnchor() {
 forwardDashboardAnchor();
 window.addEventListener('hashchange', forwardDashboardAnchor);
 
+let exitTimer;
+function openDashboard() {
+  clearTimeout(exitTimer);
+  art.removeEventListener('animationend', openDashboard);
+  location.assign(landing.href);
+}
+
+landing.addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion.matches) return;
+
+  event.preventDefault();
+  if (landing.classList.contains('is-leaving')) return;
+
+  art.addEventListener('animationend', openDashboard);
+  landing.classList.add('is-leaving');
+  // Continue if the browser suppresses the animation event.
+  exitTimer = setTimeout(openDashboard, 560);
+});
+
+window.addEventListener('pageshow', () => {
+  clearTimeout(exitTimer);
+  art.removeEventListener('animationend', openDashboard);
+  landing.classList.remove('is-leaving');
+});
+
 function averageCell(pixels, width, height, left, top) {
   let red = 0;
   let green = 0;

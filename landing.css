@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --dashboard-background: #f4f6f9;
   background: #080f19;
   color: #f0f5ff;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -9,6 +10,7 @@
 body { margin: 0; }
 
 .landing {
+  position: relative;
   align-content: center;
   justify-items: center;
   display: grid;
@@ -77,6 +79,36 @@ body { margin: 0; }
 }
 
 .landing:is(:hover, :focus-visible) .landing-copy p span { transform: translateX(5px); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --dashboard-background: #0a1522; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing.is-leaving { cursor: progress; }
+
+  .landing.is-leaving > * {
+    animation: landing-exit 440ms cubic-bezier(.3, 0, .18, 1) both;
+  }
+
+  .landing.is-leaving::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--dashboard-background);
+    pointer-events: none;
+    animation: landing-background 440ms ease-in both;
+  }
+}
+
+@keyframes landing-exit {
+  to { opacity: 0; transform: translateY(-7px) scale(.975); }
+}
+
+@keyframes landing-background {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .landing-copy p span { transition: none; }
