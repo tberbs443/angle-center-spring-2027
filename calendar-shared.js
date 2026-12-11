@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 if(!window.supabase||!window.calendarPlan||!window.calendarConfig){$('save-status').textContent='Shared storage unavailable. Your browser plan still works; export a backup.';return;}
 const db=window.supabase.createClient(window.calendarConfig.url,window.calendarConfig.key);
-let session=null,revision=null,dirty=false,saving=false,blocked=false,ready=false,timer=null;
+let session=null,revision=null,dirty=false,saving=false,blocked=false,ready=false,timer=null,loading=false,editVersion=0;
 const status=text=>$('save-status').textContent=text;
 const snapshotKey='angle-shared-unsaved-v1';
 function backup(){try{localStorage.setItem(snapshotKey,JSON.stringify(window.calendarPlan.get()));}catch(e){}}
@@ -12,12 +12,15 @@ function controls(){
  $('restore-draft').hidden=!session;$('shared-login').hidden=!!session;$('shared-logout').hidden=!session;$('shared-refresh').hidden=!session;
 }
 async function load(ask=false){
- if(!session||saving)return;
+ if(!session||saving||loading)return;
  if(dirty&&ask&&!confirm('Reload the shared plan? Your unsaved version stays in this browser’s backup and can be exported first.'))return;
  if(dirty&&!ask)return;
+ loading=true;const startVersion=editVersion, userId=session.user.id;
  try{
   const {data,error}=await db.from('calendar_plan').select('events,revision').eq('id','spring-2027').single();
   if(error)throw error;
+  if(session?.user.id!==userId)return;
+  if(editVersion!==startVersion){status("Local edits arrived while refreshing. Export your version before refreshing again.");return;}
   const events=window.calendarPlan.validate(data.events);
   // Preserve the pre-login browser plan before loading shared state.
   if(!ready){try{localStorage.setItem('angle-before-shared-v1',JSON.stringify(window.calendarPlan.get()));}catch(e){}}
@@ -25,6 +28,7 @@ async function load(ask=false){
   window.calendarSharedActive=true;
   status('Shared plan · signed in as '+session.user.email+' · changes save for both of you.');
  }catch(e){ready=false;status('Could not load the shared plan. Check your connection and approved email, then Refresh. Browser edits are kept locally.');}
+ finally{loading=false;}
 }
 async function persist(){
  if(!session||!ready||!dirty||saving||blocked)return;
@@ -41,7 +45,7 @@ async function persist(){
  finally{saving=false;if(dirty&&!blocked)persist();}
 }
 window.addEventListener('calendar-edited',()=>{
- if(!session)return;
+ editVersion++;if(!session)return;
  dirty=true;backup();
  if(!ready){status('Shared plan is not loaded. Changes are browser-only. Export them before refreshing.');return;}
  clearTimeout(timer);timer=setTimeout(persist,300);
@@ -63,10 +67,10 @@ $('login-cancel').onclick=()=>$('login-dialog').close();
 $('login-form').onsubmit=async e=>{
  e.preventDefault();$('login-send').disabled=true;
  try{
-  const {error}=await db.auth.signInWithOtp({email:$('login-email').value.trim(),options:{emailRedirectTo:'https://tberbs443.github.io/angle-center-spring-2027/spring-calendar.html'}});
+  const {error}=await db.auth.signInWithPassword({email:$('login-email').value.trim(),password:$('login-password').value});
   if(error)throw error;
-  $('login-status').textContent='Check your email for the sign-in link. Open it in this browser.';
- }catch(e){$('login-status').textContent='Could not send the sign-in link. Please try again shortly.';}
+  $('login-password').value='';$('login-status').textContent='';$('login-dialog').close();
+ }catch(e){$('login-status').textContent='Could not sign in. Check your email and calendar password, then try again.';}
  finally{$('login-send').disabled=false;}
 };
 $('shared-logout').onclick=async()=>{
