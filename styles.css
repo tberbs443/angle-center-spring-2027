@@ -205,3 +205,4 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 .program-nav a[aria-current="page"] { color: var(--mast-green); font-weight: 600; }
 .program-main { max-width: 780px; margin: 0 auto; }
 .program-main h2 + ul, .program-main h2 + p { margin-top: 10px; }
+.calendar-entry{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;margin:0 0 26px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:0 3px 12px #00325d06}.calendar-entry small{display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--accent-2);margin-bottom:5px}.calendar-entry strong{display:block;font-family:var(--font-display);font-size:26px;font-weight:500}.calendar-entry span span{font-size:12px;color:var(--muted)}.calendar-entry b{font-size:27px;color:var(--accent-2)}.calendar-entry:hover{border-color:var(--accent-2)}
