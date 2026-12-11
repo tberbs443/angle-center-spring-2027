@@ -8,12 +8,14 @@ RLS limits plan reads and writes to authenticated users whose verified email is 
 
 `calendar-shared.js` loads the shared plan on sign-in. It uses revision-filtered updates: a stale write changes zero rows and shows a conflict, rather than overwriting another session. Reads refresh every 20 seconds when there are no local edits or open dialogs. Browser drafts are backed up before loading shared state and failed saves are retained; Use browser draft explicitly restores them. Export/import remains available.
 
-## Remaining activation work
+## Sign-in
 
-Email-link sign-in needs a deliverable email service. Supabase's default mail service only sends to organization team members and has low limits. Configure custom SMTP before enabling general sign-in for Marc, or provision password accounts and add a password sign-in UI. Do not turn off email confirmation while authorizing by email. Do not announce shared saving as ready until actual user sign-in is verified.
+The UI uses email/password authentication. Public signup is disabled; the project owner provisions approved users through the admin API. This avoids requiring custom SMTP for password sign-in. Email confirmation remains enabled. Marc's account can be added later once his address and password setup are agreed. No invitations have been sent.
 
-Current work is local, not yet published. Account access is working; awaiting Teo's clarification about whether Marc's access can wait or calendar work should pause.
+Teo's login is tberbic@mail.endicott.edu. Initial password provisioning is pending private entry. Do not publish the connection until this account is ready. Password recovery currently requires the project owner to reset the password through the admin API; no SMTP service is configured.
 
 ## Validation performed
 
 Two temporary confirmed users were granted membership, then removed after testing. Two independent browser sessions verified that a drag/drop save in one appeared after refresh in the other. Restored street activations to Pending afterward. Direct database checks verified anonymous read denied and stale revision writes affected zero rows. Desktop layout remained 1280×800 without page scrolling. No real-user email was sent by testing.
+
+Password form login and logout also verified using a temporary member after switching away from email-link login. Layout checked at 1280×800, 1366×768, and mobile width 390.
