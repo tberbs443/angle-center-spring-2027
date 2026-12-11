@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angle Center spring 2027 plan</title>
+<meta name="claude:search" content="A one-page planning dashboard for a college entrepreneurship center's spring semester. It shows the Spark Tank sign-up count against its targets, the next steps before winter break with owners, a goal slot for each program, a tentative spring event calendar, the outreach funnel and a list of student liaisons to find. Navy and green, cards and tables, like a team status board or semester roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="interest-count.js"></script>
+</head>
+<body>
+<header class="mast" id="top">
+  <div class="wrap">
+    <p class="org">The Angle Center for Entrepreneurship · Endicott College</p>
+    <h1>spring 2027 plan</h1>
+    <p class="lede">Run it like a business: <b>pick one big goal</b>, give every program its own goal, then build the events and campaigns backward from those goals.</p>
+    <p class="meta">Updated Dec 10, 2026 · From the Dec 10 talk with Marc and Quinn and the Dec 8 planning meeting with Gina · Everything on the calendar is tentative</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+<nav class="program-nav" aria-label="Spring calendar"><a href="spring-calendar.html">Spring calendar ↗</a></nav>
+
+  <section id="status" aria-label="Where things stand">
+    <div class="strip">
+      <div class="card tile" id="tile-signups">
+        <h3><a href="spark-tank.html">Spark Tank sign-ups</a></h3>
+        <div class="interest-count-row">
+          <div class="big" role="status"><span data-interest-count>28</span><small data-interest-label>interest forms · Dec 11 sheet snapshot</small></div>
+          <button class="interest-refresh" type="button" data-interest-refresh hidden>Refresh</button>
+        </div>
+        <div class="meter" data-interest-meter role="img" aria-label="28 sign-ups on Dec 11. Last year's number was 40. Gina's target is 50 to 60 by late January.">
+          <span class="lbl top" style="left:66.67%">last year: 40</span>
+          <div class="track">
+            <div class="band" style="left:83.33%; right:0"></div>
+            <div class="fill" style="width:46.67%"></div>
+          </div>
+          <div class="mark" style="left:66.67%"></div>
+          <span class="lbl now" data-interest-meter-label>28 on Dec 11</span>
+          <span class="lbl bot">Gina's target: 50–60 by late Jan</span>
+        </div>
+        <p>Gina expects fewer than half of sign-ups to compete. The final has no more than 10 teams.</p>
+      </div>
+      <div class="card tile" id="tile-countdown">
+        <h3>Until Spark Tank</h3>
+        <div class="big"><span id="days">125</span><small>days</small></div>
+        <p>Wednesday, April 14, 2027. Theme: Into the Deep.</p>
+      </div>
+      <div class="card tile" id="tile-goals">
+        <h3>Program goals set</h3>
+        <div class="big">0<small>of 5</small></div>
+        <p>Setting them is the first job before break, then show them to Gina.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="next-steps">
+    <h2>before break</h2>
+    <p class="sub">About a week and a half of the semester is left. These came out of the Dec 10 talk.</p>
+    <div class="card tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Step</th><th>Owner</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Pick the one big goal for the semester. Give each program a goal and a way to measure it.</td><td><div class="pills"><span class="pill who">Teo</span><span class="pill who">Marc</span></div></td><td><span class="pill warn">Not started</span></td></tr>
+          <tr><td class="num">2</td><td>Show the goals to Gina before break.</td><td><div class="pills"><span class="pill who">Teo</span><span class="pill who">Marc</span></div></td><td><span class="pill warn">Not started</span></td></tr>
+          <tr><td class="num">3</td><td>Keep the Spark Tank outreach going. Follow up with the students who saw the "been to an Angle Center event? join Spark Tank" email and said they might join.</td><td><div class="pills"><span class="pill who">Teo</span><span class="pill who">Marc</span></div></td><td><span class="pill ok">Going</span></td></tr>
+          <tr><td class="num">4</td><td>Start the liaison list. Ask the GSB ambassadors first, then email the deans for a student name.</td><td><span class="pill warn">No owner yet</span></td><td><span class="pill warn">Not started</span></td></tr>
+          <tr><td class="num">5</td><td>Turn the mailing list into one master list that shows what each person came to (hackathon, Spark Tank, Lego, pop-ups).</td><td><span class="pill warn">No owner yet</span></td><td><span class="pill warn">Not started</span></td></tr>
+          <tr><td class="num">6</td><td>Sketch the club business: members earn commission, work on their own time and can skip a week.</td><td><div class="pills"><span class="pill who">Quinn</span><span class="pill who">Teo</span></div></td><td><span class="pill warn">Not started</span></td></tr>
+          <tr><td class="num">7</td><td>Mics: check whether they were charged, decide on new ones, and save the latest video (use the silent clips for the walk-up shots, try an audio cleanup tool).</td><td><span class="pill who">Teo</span></td><td><span class="pill warn">Not started</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="big-goal">
+    <div class="card goal">
+      <span class="pill warn">Not set yet</span>
+      <div>
+        <h2>the one big goal</h2>
+        <p class="q">"Having one big goal, setting up smaller goals that lead to that bigger goal." Every program, campaign and event gets built backward from it.</p>
+        <p class="who">Marc, Dec 10. This year is the trial year: try things and make Spark Tank go really well.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <a class="calendar-entry" href="spring-calendar.html"><span><small>PLAN THE SEMESTER</small><strong>Spring calendar</strong><span>Four months, one view. Place events when dates are ready.</span></span><b aria-hidden="true">↗</b></a>
+    <h2>the programs</h2>
+    <p class="sub">Spark Tank is the core event. The satellite events show the Center does more than Spark Tank. Each program needs its own goal and its own way of judging success.</p>
+    <div class="grid">
+      <article class="card prog core" id="prog-spark-tank">
+        <p class="tag">Core event</p>
+        <h3><a class="program-link" href="spark-tank.html">Spark Tank</a></h3>
+        <p>April 14, "Into the Deep". Info sessions in late January and mid-February. 10-minute video pitches due before spring break, judged by professors.</p>
+        <dl>
+          <dt>Goal</dt><dd><span class="pill warn">Decide: 40 or 50–60</span></dd>
+          <dt>Measure</dt><dd>Interest-form sign-ups</dd>
+          <dt>Sign-ups</dt><dd><span data-interest-count>28</span> <span data-interest-as-of>on Dec 11</span></dd>
+        </dl>
+      </article>
+      <article class="card prog" id="prog-satellite">
+        <p class="tag">Satellite events</p>
+        <h3><a class="program-link" href="beyond-spark-tank.html">Beyond Spark Tank</a></h3>
+        <p>Fall had the Lego competition and the AI hackathon. Spring ideas: 100 for 100, the Whop Wapathon, an AI community day, one speaker, maybe another hackathon.</p>
+        <dl>
+          <dt>Goal</dt><dd><span class="pill warn">Not set</span></dd>
+          <dt>Measure</dt><dd><span class="pill warn">Not set</span></dd>
+        </dl>
+      </article>
+      <article class="card prog" id="prog-club">
+        <p class="tag">Student-run</p>
+        <h3><a class="program-link" href="entrepreneurship-club.html">Entrepreneurship Club</a></h3>
+        <p>Stays student-led, with Quinn as president. Next: one club business that makes money, with commission for members.</p>
+        <dl>
+          <dt>Goal</dt><dd><span class="pill warn">Not set</span></dd>
+          <dt>Measure</dt><dd><span class="pill warn">Not set</span></dd>
+        </dl>
+      </article>
+      <article class="card prog" id="prog-popups">
+        <p class="tag">Recurring</p>
+        <h3><a class="program-link" href="pop-ups.html">Pop-ups</a></h3>
+        <p>One a month in February, March and April. One more with CAB after Spark Tank, before graduation.</p>
+        <dl>
+          <dt>Goal</dt><dd><span class="pill warn">Not set</span></dd>
+          <dt>Measure</dt><dd><span class="pill warn">Not set</span></dd>
+        </dl>
+      </article>
+      <article class="card prog" id="prog-list">
+        <p class="tag">Starting point</p>
+        <h3>mailing list</h3>
+        <p>Everyone who opted in or came to something. Every program pulls its people from here.</p>
+        <dl>
+          <dt>Goal</dt><dd><span class="pill warn">Not set</span></dd>
+          <dt>Measure</dt><dd><span class="pill warn">Not set</span></dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card" id="calendar">
+      <h2>spring calendar</h2>
+      <p class="sub">Tentative. Nothing is booked yet.</p>
+      <div class="cal">
+        <div class="month"><div class="m">jan</div><ul>
+          <li>Spark Tank info session 1 <span class="when">· 2nd week of school, boardroom, pizza</span></li>
+        </ul></div>
+        <div class="month"><div class="m">feb</div><ul>
+          <li>100 for 100 <span class="when">· very start of Feb, Investment Club judges, Gullies, maybe with CAB</span></li>
+          <li>Spark Tank info session 2 <span class="when">· 2nd week of Feb</span></li>
+          <li>Pop-up</li>
+        </ul></div>
+        <div class="month"><div class="m">mar</div><ul>
+          <li>Pop-up</li>
+          <li>AI community day <span class="when">· end of March, about 10 local small businesses, Center for Belonging</span></li>
+          <li>Spark Tank video pitches due <span class="when">· before spring break</span></li>
+        </ul></div>
+        <div class="month"><div class="m">apr</div><ul>
+          <li class="star">Spark Tank: Into the Deep <span class="when">· Wed Apr 14</span></li>
+          <li>Pop-up</li>
+          <li>Pop-up with CAB <span class="when">· after Spark Tank, before graduation</span></li>
+        </ul></div>
+        <div class="month"><div class="m">date tbd</div><ul>
+          <li>Whop Wapathon <span class="when">· build a company from scratch, maybe one prize</span></li>
+          <li>One speaker <span class="when">· maybe John Hill from Whop</span></li>
+          <li>Section 10 podcast talk <span class="when">· Gina and Lisa Fried setting it up</span></li>
+          <li>Another hackathon <span class="when">· maybe, in the computer lab</span></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="card" id="funnel">
+      <h2>the funnel</h2>
+      <p class="sub">Start wide and narrow down, like a sales funnel.</p>
+      <div class="funnel">
+        <div class="step"><div class="bar"><b>Everyone on campus, plus alumni</b><span>the whole market</span></div></div>
+        <div class="step"><div class="bar"><b>Opted in or came to something</b><span>the mailing list</span></div></div>
+        <div class="step"><div class="bar"><b>Interested in one program</b><span>not counted yet</span></div></div>
+        <div class="step"><div class="bar"><b>Signed up</b><span>Spark Tank: <span data-interest-count>28</span> <span data-interest-as-of>on Dec 11</span></span></div></div>
+        <div class="step"><div class="bar"><b>Showed up or competed</b><span>Spark Tank final: up to 10</span></div></div>
+      </div>
+      <p class="note">It already works: students who got the "join Spark Tank" email sent to past Angle Center attendees said they might sign up.</p>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="card" id="liaisons">
+      <h2>a student in every school</h2>
+      <p class="sub">Grassroots sales. One student per school who cares about entrepreneurship and knows that school's professors and classes.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>School</th><th>How to find someone</th><th>Liaison</th></tr></thead>
+          <tbody>
+            <tr><td>Business (GSB)</td><td>GSB ambassadors</td><td><span class="pill warn">Not found</span></td></tr>
+            <tr><td>Hospitality</td><td>Ambassadors, or email the dean</td><td><span class="pill warn">Not found</span></td></tr>
+            <tr><td>Sport Science</td><td>Email the dean</td><td><span class="pill warn">Not found</span></td></tr>
+            <tr><td>Nursing</td><td>Email the dean</td><td><span class="pill warn">Not found</span></td></tr>
+            <tr><td>Visual and Performing Arts</td><td>Email the dean</td><td><span class="pill warn">Not found</span></td></tr>
+            <tr><td>STEM</td><td>Email the dean</td><td><span class="pill warn">Not found</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote>"If you email the deans, they can give you a referral to one of the students immediately."</blockquote>
+    </section>
+
+    <section class="card" id="club-business">
+      <h2>the club business</h2>
+      <p class="sub">The idea for the Entrepreneurship Club this spring.</p>
+      <ul class="plain">
+        <li><b>Before:</b> one year it was "everyone start a side hustle." Last year it was a business built around making connections, and nobody was interested.</li>
+        <li><b>Now:</b> one real club business that makes money.</li>
+        <li><b>How it pulls people in:</b> members earn commission, work on their own time, and can miss a week and come back.</li>
+        <li><b>What members learn:</b> real work like door-to-door sales and marketing.</li>
+      </ul>
+      <blockquote>"Everyone's more incentivized when they feel like they have routes to make money."</blockquote>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="card" id="long-view">
+      <h2>the long view</h2>
+      <p class="sub">Marc is in for two years at minimum.</p>
+      <div class="years">
+        <div class="yr now"><h3>2026–27</h3><p>Trial year. Try new things and make Spark Tank go really well.</p></div>
+        <div class="yr"><h3>2027–28</h3><p>Launch more programs and build on what worked.</p></div>
+        <div class="yr"><h3>Years 3–5+</h3><p>A lasting part of the school.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="open-questions">
+      <h2>still to decide</h2>
+      <ul class="plain">
+        <li>What is the one big goal for the semester?</li>
+        <li>Is the Spark Tank sign-up goal 40 (last year) or Gina's 50 to 60?</li>
+        <li>Who owns the liaison search and the master mailing list?</li>
+        <li>What date and prize did the Dec 9 Whop call land on for the Wapathon?</li>
+        <li>Where is Spark Tank on April 14? (It was in the Cleary last year.)</li>
+      </ul>
+    </section>
+  </div>
+
+</main>
+<footer>
+  The Dec 10 recording stopped partway through, so anything said after that is not on this page. Teo keeps this page up to date from his notes.
+</footer>
+</div>
+
+<script>
+(function () {
+  try {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var event = new Date(2027, 3, 14);
+    var days = Math.round((event - today) / 86400000);
+    var el = document.getElementById("days");
+    if (days >= 0) { el.textContent = String(days); }
+    else { el.textContent = "0"; }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
