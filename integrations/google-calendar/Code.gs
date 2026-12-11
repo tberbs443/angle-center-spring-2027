@@ -78,14 +78,21 @@ function syncAngleCalendar() {
   } finally { lock.releaseLock(); }
 }
 function angleGoogle(method, id, body) {
-  const url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(ANGLE_CALENDAR) + '/events' + (id ? '/' + encodeURIComponent(id) : '') + '?sendUpdates=none';
-  const options = { method, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true };
-  if (body) { options.contentType = 'application/json'; options.payload = JSON.stringify(body); }
-  const response = UrlFetchApp.fetch(url, options), status = response.getResponseCode();
-  if (status === 410 && method === 'get') return { status: 'cancelled' };
-  if ((status === 404 || status === 410) && (method === 'get' || method === 'delete')) return null;
-  if (status < 200 || status >= 300) throw new Error('Google Calendar request failed (' + status + '). Check authorization and calendar access.');
-  return status === 204 ? null : JSON.parse(response.getContentText());
+  try {
+    if (method === 'get') return Calendar.Events.get(ANGLE_CALENDAR, id);
+    if (method === 'post') return Calendar.Events.insert(body, ANGLE_CALENDAR, { sendUpdates: 'none' });
+    if (method === 'patch') return Calendar.Events.patch(body, ANGLE_CALENDAR, id, { sendUpdates: 'none' });
+    if (method === 'delete') {
+      Calendar.Events.remove(ANGLE_CALENDAR, id, { sendUpdates: 'none' });
+      return null;
+    }
+    throw new Error('Unsupported Calendar method: ' + method);
+  } catch (err) {
+    const msg = String(err && err.message ? err.message : err);
+    if (method === 'get' && /\b410\b|Resource has been deleted/i.test(msg)) return { status: 'cancelled' };
+    if ((method === 'get' || method === 'delete') && /\b(404|410)\b|Not Found|Resource has been deleted/i.test(msg)) return null;
+    throw new Error('Google Calendar request failed: ' + msg);
+  }
 }
 function angleGoogleId() { return 'ac' + Utilities.getUuid().replace(/-/g, ''); }
 function angleValidDate(date) {
