@@ -1,5 +1,10 @@
 function doGet() {
-  const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID')
+    || (SpreadsheetApp.getActiveSpreadsheet() && SpreadsheetApp.getActiveSpreadsheet().getId());
+  if (!spreadsheetId) {
+    throw new Error('SPREADSHEET_ID is missing. Add it under Project Settings → Script Properties.');
+  }
+
   const range = "'Form Responses 1'!A:Z";
   const rows = Sheets.Spreadsheets.Values.get(spreadsheetId, range).values || [];
   const headers = (rows[0] || []).map(h => String(h || '').trim());
