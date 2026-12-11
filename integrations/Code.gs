@@ -1,15 +1,12 @@
 function doGet() {
   const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
-  const sheet = SpreadsheetApp.openById(spreadsheetId).getSheetByName('Form Responses 1');
-  if (sheet.getRange('A1').getValue() !== 'Timestamp') {
+  const range = "'Form Responses 1'!A:A";
+  const rows = Sheets.Spreadsheets.Values.get(spreadsheetId, range).values || [];
+  if (rows[0]?.[0] !== 'Timestamp') {
     throw new Error('The response timestamp column could not be verified.');
   }
 
-  const responseRows = sheet.getLastRow() - 1;
-  const count = responseRows > 0
-    ? sheet.getRange(2, 1, responseRows, 1).getValues().filter(([timestamp]) => timestamp !== '').length
-    : 0;
-
+  const count = rows.slice(1).filter(([timestamp]) => timestamp !== undefined && timestamp !== '').length;
   return ContentService.createTextOutput(JSON.stringify({ count }))
     .setMimeType(ContentService.MimeType.JSON);
 }

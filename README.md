@@ -12,6 +12,6 @@ You can also edit `index.html` with the pencil button on GitHub. When GitHub Pag
 
 ## Spark Tank response count
 
-The site starts with the last verified count. To enable automatic refreshes, create a standalone Google Apps Script project under an account that can read the response sheet and paste in `integrations/Code.gs`. In Project Settings, set the script property `SPREADSHEET_ID` to the ID of the response spreadsheet. The script reads only the Timestamp column of the Form Responses 1 tab and returns a JSON object with the total.
+The site starts with the last verified count. To enable automatic refreshes, create a standalone Google Apps Script project under an account that can read the response sheet and copy in `integrations/Code.gs` and `integrations/appsscript.json`. The manifest enables the Google Sheets advanced service with read-only access. In Project Settings, set the script property `SPREADSHEET_ID` to the ID of the response spreadsheet. The script reads only the Timestamp column of the Form Responses 1 tab and returns a JSON object with the total.
 
 Deploy it as a web app that executes as the deploying account and allows access to anyone. Verify that the anonymous `/exec` URL returns only `{"count":14}` (or the latest total). Set `interestCountEndpoint` in `interest-count.js` to that URL. The dashboard and Spark Tank page will refresh the count when opened and once a minute while open. Keep the response spreadsheet's own sharing private.
