@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Analytics | Angle Center Spring 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script defer src="vendor/supabase.js"></script>
+<script defer src="calendar-config.js"></script>
+<script defer src="analytics.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="org">The Angle Center</p>
+    <h1>QR analytics</h1>
+  </div>
+</header>
+<nav class="home-nav" aria-label="Spring plan">
+  <div class="wrap">
+    <a href="dashboard.html">Home</a>
+    <a href="goals.html">Goals</a>
+    <a href="analytics.html" aria-current="page">Analytics</a>
+    <a href="spark-tank.html">Spark Tank</a>
+    <a href="entrepreneurship-club.html">Entrepreneurship Club</a>
+    <a href="beyond-spark-tank.html">Other events</a>
+    <a href="outreach.html">Outreach</a>
+    <a href="spring-calendar.html">Calendar</a>
+    <a href="long-view.html">Long View</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main class="program-main">
+
+  <section class="card" id="auth-card">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <div>
+        <h2 style="margin:0 0 4px;">QR scan tracking</h2>
+        <p id="auth-status" class="sub" style="margin:0;">Sign in to view where students are scanning QR codes and create tracked QR links.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="analytics-refresh" type="button" hidden>Refresh</button>
+        <button id="analytics-login" type="button">Sign in</button>
+        <button id="analytics-logout" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="analytics-body" hidden>
+    <section id="summary" aria-label="QR summary">
+      <div class="strip">
+        <div class="card tile">
+          <h3>Total scans</h3>
+          <div class="big"><span id="stat-total">0</span><small>scans</small></div>
+          <p id="stat-7d">0 in the last 7 days</p>
+        </div>
+        <div class="card tile">
+          <h3>Active placements</h3>
+          <div class="big"><span id="stat-places">0</span><small>codes</small></div>
+          <p>Distinct QR placements scanned</p>
+        </div>
+        <div class="card tile">
+          <h3>Top placement</h3>
+          <div class="big" style="font-size:28px; line-height:1.2;"><span id="stat-top">—</span></div>
+          <p id="stat-top-count">No scans recorded yet</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="by-location" aria-labelledby="by-location-title">
+      <h2 id="by-location-title">Where people are scanning</h2>
+      <p class="sub">Breakdown by QR code placement and campus location.</p>
+      <div class="card tbl-wrap">
+        <table>
+          <thead><tr><th>Placement</th><th>Location</th><th>Scans</th><th>Share</th><th>Last scan</th></tr></thead>
+          <tbody id="location-rows">
+            <tr><td colspan="5" style="color:var(--muted);">No scans yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="qr-builder" aria-labelledby="qr-builder-title">
+      <h2 id="qr-builder-title">Create a tracked QR link</h2>
+      <p class="sub">Give each poster, table tent, or flyer its own code so you can see which spot gets scans—and update its destination anytime.</p>
+      <div class="two">
+        <form id="qr-form" class="card" style="display:grid; gap:12px;">
+          <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+            Placement code (letters, numbers, hyphens)
+            <input id="qr-code" required maxlength="80" pattern="[a-zA-Z0-9_-]+" placeholder="e.g. callahan-lobby" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          </label>
+          <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+            Label
+            <input id="qr-label" required maxlength="120" placeholder="e.g. Callahan Lobby Poster" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          </label>
+          <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+            Campus location
+            <input id="qr-location" maxlength="120" placeholder="e.g. Callahan Center" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          </label>
+          <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+            Destination URL
+            <input id="qr-dest" required maxlength="500" value="https://tberbs443.github.io/angle-center-spring-2027/spark-tank.html" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          </label>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button type="submit" id="qr-save">Save &amp; generate QR</button>
+            <span id="qr-form-status" role="status" style="font-size:13px; color:var(--muted);"></span>
+          </div>
+        </form>
+
+        <div class="card" id="qr-preview" style="display:grid; gap:10px; align-content:start; justify-items:center; text-align:center;">
+          <p class="tag" style="margin:0;">QR Preview</p>
+          <img id="qr-img" alt="QR code preview" width="220" height="220" style="border:1px solid var(--line); border-radius:8px; background:#fff; padding:8px;" hidden>
+          <p id="qr-url-out" style="font-size:13px; word-break:break-all; color:var(--muted); margin:0;">Save a placement to generate its tracked URL and QR code.</p>
+          <a id="qr-download" href="#" download="angle-qr.png" hidden>Download QR PNG</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="recent-scans" aria-labelledby="recent-scans-title">
+      <h2 id="recent-scans-title">Recent scans</h2>
+      <div class="card tbl-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Placement</th><th>Device</th><th>Destination</th></tr></thead>
+          <tbody id="recent-rows">
+            <tr><td colspan="4" style="color:var(--muted);">No scans yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+</main>
+</div>
+
+<dialog id="login-dialog">
+  <form id="login-form" style="display:grid; gap:12px; min-width:280px;">
+    <h2 style="margin:0;">Angle Center analytics</h2>
+    <p style="margin:0; font-size:14px; color:var(--muted);">Sign in with your approved account.</p>
+    <label style="display:grid; gap:4px; font-size:14px;">Email
+      <input id="login-email" type="email" autocomplete="email" value="tberbic@mail.endicott.edu" required style="padding:8px 10px; border:1px solid var(--line); border-radius:6px;">
+    </label>
+    <label style="display:grid; gap:4px; font-size:14px;">Password
+      <input id="login-password" type="password" autocomplete="current-password" required style="padding:8px 10px; border:1px solid var(--line); border-radius:6px;">
+    </label>
+    <p id="login-status" role="status" style="margin:0; font-size:13px; color:var(--warn);"></p>
+    <div class="dialog-actions" style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" id="login-cancel">Cancel</button>
+      <button type="submit" id="login-send">Sign in</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
