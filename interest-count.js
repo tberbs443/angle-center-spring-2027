@@ -20,7 +20,8 @@ async function refreshInterestCount() {
     });
     if (!response.ok) throw new Error('The response count is unavailable.');
 
-    const { count } = await response.json();
+    const data = await response.json();
+    const { count, signups } = data;
     if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid response count.');
 
     for (const element of document.querySelectorAll('[data-interest-count]')) {
@@ -28,6 +29,41 @@ async function refreshInterestCount() {
     }
     for (const label of labels) label.textContent = 'interest forms · Google Sheets';
     for (const date of dates) date.textContent = '';
+
+    const listBody = document.querySelector('[data-interest-list]');
+    const listStatus = document.querySelector('[data-interest-list-status]');
+    if (listBody) {
+      listBody.replaceChildren();
+      if (Array.isArray(signups)) {
+        if (listStatus) listStatus.textContent = signups.length + ' responses from Google Sheets (newest first).';
+        if (!signups.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 4;
+          td.style.color = 'var(--muted)';
+          td.textContent = 'No sign-ups yet.';
+          tr.append(td);
+          listBody.append(tr);
+        } else {
+          signups.forEach((s, i) => {
+            const tr = document.createElement('tr');
+            const tdNum = document.createElement('td');
+            tdNum.className = 'num';
+            tdNum.textContent = String(signups.length - i);
+            const tdName = document.createElement('td');
+            tdName.textContent = s.name || '—';
+            const tdYear = document.createElement('td');
+            tdYear.textContent = s.year || '—';
+            const tdIdea = document.createElement('td');
+            tdIdea.textContent = s.idea || '—';
+            tr.append(tdNum, tdName, tdYear, tdIdea);
+            listBody.append(tr);
+          });
+        }
+      } else if (listStatus) {
+        listStatus.textContent = 'Update and redeploy the Google Sheets Apps Script (integrations/Code.gs) to include names and ideas.';
+      }
+    }
 
     if (meter) {
       meter.setAttribute('aria-label', count + ' sign-ups. Last year: 40. Target: 50 to 60 by late January.');
