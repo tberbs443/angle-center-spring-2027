@@ -12,10 +12,12 @@ RLS limits plan reads and writes to authenticated users whose verified email is 
 
 The UI uses email/password authentication. Public signup is disabled; the project owner provisions approved users through the admin API. This avoids requiring custom SMTP for password sign-in. Email confirmation remains enabled. Marc's account can be added later once his address and password setup are agreed. No invitations have been sent.
 
-Teo's login is tberbic@mail.endicott.edu. Initial password provisioning is pending private entry. Do not publish the connection until this account is ready. Password recovery currently requires the project owner to reset the password through the admin API; no SMTP service is configured.
+Teo's login is tberbic@mail.endicott.edu. The account is provisioned and password login plus session persistence were verified. Password recovery currently requires the project owner to reset the password through the admin API; no SMTP service is configured.
 
 ## Validation performed
 
 Two temporary confirmed users were granted membership, then removed after testing. Two independent browser sessions verified that a drag/drop save in one appeared after refresh in the other. Restored street activations to Pending afterward. Direct database checks verified anonymous read denied and stale revision writes affected zero rows. Desktop layout remained 1280×800 without page scrolling. No real-user email was sent by testing.
 
 Password form login and logout also verified using a temporary member after switching away from email-link login. Layout checked at 1280×800, 1366×768, and mobile width 390.
+
+Real calendar login verified for tberbic@mail.endicott.edu, including persistence after reload. No password or private API key is stored in this repository.
