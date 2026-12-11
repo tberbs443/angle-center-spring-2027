@@ -1,0 +1,1 @@
+window.calendarConfig = {"url": "https://qdszthekovkxtbhfyety.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFkc3p0aGVrb3ZreHRiaGZ5ZXR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMDU4ODAsImV4cCI6MjExMjU4MTg4MH0.Lahu1yJ8gryHXGat9oDV7iS1Iu3IU8woW1omeQCg6Os"};
