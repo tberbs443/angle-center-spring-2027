@@ -1,5 +1,5 @@
-// Set this to the deployed count-only Apps Script web app's /exec URL.
-const interestCountEndpoint = '';
+// Public Apps Script endpoint. Its response contains only the interest-form total.
+const interestCountEndpoint = 'https://script.google.com/macros/s/AKfycbzQfleAPEYq4zFsHmac6LIU6fSdXEVw8UDQbbqZcCSg1vOMUj8B-CCBD0EkSQ6fpzff0A/exec';
 
 async function refreshInterestCount() {
   const labels = document.querySelectorAll('[data-interest-label]');
