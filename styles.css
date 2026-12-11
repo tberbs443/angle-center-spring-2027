@@ -206,3 +206,60 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 .program-main { max-width: 780px; margin: 0 auto; }
 .program-main h2 + ul, .program-main h2 + p { margin-top: 10px; }
 .calendar-entry{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;margin:0 0 26px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:0 3px 12px #00325d06}.calendar-entry small{display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--accent-2);margin-bottom:5px}.calendar-entry strong{display:block;font-family:var(--font-display);font-size:26px;font-weight:500}.calendar-entry span span{font-size:12px;color:var(--muted)}.calendar-entry b{font-size:27px;color:var(--accent-2)}.calendar-entry:hover{border-color:var(--accent-2)}
+
+.org-chart {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  margin-top: 12px;
+  padding: clamp(16px, 4vw, 32px);
+}
+.org-chart section + section { border-left: 1px solid var(--line); padding-left: 20px; }
+.org-chart h3 {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.org-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  align-items: start;
+  gap: 18px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.org-person { display: grid; justify-items: center; gap: 3px; text-align: center; }
+.org-portrait {
+  display: grid;
+  place-items: center;
+  width: clamp(72px, 12vw, 112px);
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  border: 4px solid var(--card);
+  border-radius: 50%;
+  outline: 1px solid var(--line);
+  color: var(--accent);
+  background: var(--pill-bg);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  overflow: hidden;
+}
+.org-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.org-role { color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .org-portrait { transition: transform 220ms cubic-bezier(.2, .8, .3, 1.25); }
+  .org-person:hover .org-portrait { transform: translateY(-5px); }
+}
+@media (max-width: 660px) {
+  .org-chart { grid-template-columns: 1fr; }
+  .org-chart section + section {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding: 20px 0 0;
+  }
+}

@@ -14,10 +14,10 @@ body { margin: 0; }
   align-content: center;
   justify-items: center;
   display: grid;
-  gap: clamp(16px, 3vh, 34px);
+  gap: clamp(12px, 2vh, 24px);
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(24px, 5vh, 56px) 16px;
+  padding: clamp(20px, 3vh, 42px) 12px;
   background: radial-gradient(ellipse at 50% 47%, #132439 0%, #080f19 64%);
   color: inherit;
   text-align: center;
@@ -31,14 +31,17 @@ body { margin: 0; }
 
 .landing-brand {
   color: #b8c7d9;
-  font-size: clamp(10px, 1.8vw, 13px);
-  letter-spacing: .13em;
+  font-size: clamp(10px, 2.45vw, 17px);
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-wrap: balance;
   text-transform: uppercase;
 }
 
 .landing-art {
   position: relative;
-  width: min(86vw, 60vh, 650px);
+  width: min(100%, 74vh, 820px);
+  width: min(100%, 74svh, 820px);
   aspect-ratio: 1200 / 1109;
 }
 
@@ -64,21 +67,6 @@ body { margin: 0; }
   letter-spacing: -.075em;
   line-height: 1;
 }
-
-.landing-copy p {
-  margin: 16px 0 0;
-  color: #add444;
-  font-size: 13px;
-  letter-spacing: .08em;
-}
-
-.landing-copy p span {
-  display: inline-block;
-  margin-left: 5px;
-  transition: transform 160ms ease;
-}
-
-.landing:is(:hover, :focus-visible) .landing-copy p span { transform: translateX(5px); }
 
 @media (prefers-color-scheme: dark) {
   :root { --dashboard-background: #0a1522; }
@@ -108,8 +96,4 @@ body { margin: 0; }
 @keyframes landing-background {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .landing-copy p span { transition: none; }
 }
