@@ -121,13 +121,11 @@ function doPost(e) {
     return jsonOut({ ok: false, error: 'Subject and message body are required.' });
   }
 
-  const options = {};
+  const options = { name: 'The Angle Center' };
   if (fromAlias && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromAlias)) {
     options.from = fromAlias;
   }
-  if (replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) {
-    options.replyTo = replyTo;
-  }
+  options.replyTo = (replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) ? replyTo : 'anglecenter@endicott.edu';
 
   const me = Session.getActiveUser().getEmail();
   if (mode === 'test') {
