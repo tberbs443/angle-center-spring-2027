@@ -73,7 +73,8 @@ function doGet(e) {
     if (!isAuthorized(params.key || '')) {
       return jsonOut({ ok: false, error: 'Invalid send key.' });
     }
-    const aliases = GmailApp.getAliases();
+    let aliases = [];
+    try { aliases = GmailApp.getAliases(); } catch (_) {}
     const user = Session.getActiveUser().getEmail();
     return jsonOut({ ok: true, user, aliases });
   }
@@ -115,9 +116,8 @@ function doPost(e) {
     return jsonOut({ ok: false, error: 'Subject and message body are required.' });
   }
 
-  const aliases = GmailApp.getAliases();
   const options = {};
-  if (fromAlias && aliases.includes(fromAlias)) {
+  if (fromAlias && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromAlias)) {
     options.from = fromAlias;
   }
   if (replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) {
