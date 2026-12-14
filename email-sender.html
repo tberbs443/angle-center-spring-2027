@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script defer src="email-sender.js?v=3"></script>
+<script defer src="email-sender.js?v=4"></script>
 </head>
 <body>
 <header class="mast">
@@ -93,8 +93,8 @@
     <div style="display:grid; gap:12px;">
       <div class="two">
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
-          From address (leave blank for default, or type your Angle Center alias)
-          <input id="from-input" type="email" list="from-aliases" placeholder="tberbic@mail.endicott.edu (default)" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          From address (Angle Center alias or leave blank for default)
+          <input id="from-input" type="email" list="from-aliases" value="anglecenter@endicott.edu" placeholder="anglecenter@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
           <datalist id="from-aliases"></datalist>
         </label>
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
