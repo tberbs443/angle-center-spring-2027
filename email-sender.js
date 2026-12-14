@@ -178,14 +178,40 @@ Teo & The Angle Center Team`
     }
   }
 
+  function renderBodyPreview(container, raw) {
+    container.replaceChildren();
+    const lines = String(raw || '').split(/\r?\n/);
+    const tokenRe = /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<>()]+)/g;
+    lines.forEach((line, idx) => {
+      if (idx > 0) container.append(document.createElement('br'));
+      let last = 0;
+      let m;
+      tokenRe.lastIndex = 0;
+      while ((m = tokenRe.exec(line)) !== null) {
+        if (m.index > last) container.append(document.createTextNode(line.slice(last, m.index)));
+        const a = document.createElement('a');
+        a.href = m[2] || m[3];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = m[1] || m[3];
+        container.append(a);
+        last = tokenRe.lastIndex;
+      }
+      if (last < line.length) container.append(document.createTextNode(line.slice(last)));
+    });
+  }
+
   function renderPreview() {
     const fromVal = $('from-input').value.trim() || 'tberbic@mail.endicott.edu (default)';
     const replyVal = $('reply-to-input').value.trim() || 'Default';
+    const ccVal = $('cc-input').value.trim();
+    const extraBccVal = $('bcc-input').value.trim();
     $('prev-from').textContent = fromVal;
     $('prev-reply-to').textContent = replyVal;
-    $('prev-audience').textContent = selectedLists.join(', ') + ' (' + selectedCount + ' unique people)';
+    $('prev-cc').textContent = ccVal || 'None';
+    $('prev-audience').textContent = selectedLists.join(', ') + ' (' + selectedCount + ' unique people)' + (extraBccVal ? ' + ' + extraBccVal : '');
     $('prev-subject').textContent = $('email-subject').value.trim();
-    $('prev-body').textContent = $('email-body').value.trim();
+    renderBodyPreview($('prev-body'), $('email-body').value.trim());
     $('send-live').textContent = 'Send to ' + selectedCount + ' people';
     $('send-status').textContent = '';
   }
@@ -220,6 +246,8 @@ Teo & The Angle Center Team`
           lists: selectedLists,
           from: $('from-input').value.trim(),
           replyTo: $('reply-to-input').value.trim(),
+          cc: $('cc-input').value.trim(),
+          extraBcc: $('bcc-input').value.trim(),
           subject,
           body,
           campaignCode: ensureCampaignCode()
@@ -288,17 +316,17 @@ Teo & The Angle Center Team`
 
   $('insert-tracked-link').onclick = () => {
     const raw = $('track-url-input').value.trim();
+    const label = ($('track-label-input').value.trim()) || raw;
     if (!raw || !/^https:\/\//i.test(raw)) {
       $('track-link-status').textContent = 'Enter a valid https:// URL to insert a tracked link.';
       return;
     }
-    const code = ensureCampaignCode();
-    const goBase = new URL('go.html', location.href).href;
-    const tracked = goBase + '?c=' + encodeURIComponent(code) + '&to=' + encodeURIComponent(raw);
+    ensureCampaignCode();
+    const md = `[${label}](${raw})`;
     const bodyEl = $('email-body');
     const sep = bodyEl.value && !bodyEl.value.endsWith('\n') ? '\n\n' : '';
-    bodyEl.value = bodyEl.value + sep + tracked;
-    $('track-link-status').textContent = 'Inserted tracked link (' + code + '). Clicks will show in Past campaigns & Analytics.';
+    bodyEl.value = bodyEl.value + sep + md;
+    $('track-link-status').textContent = 'Inserted clean link—tracking URL stays hidden when sent.';
   };
 
   $('send-test').onclick = () => sendEmail('test');
