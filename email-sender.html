@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script defer src="email-sender.js?v=2"></script>
+<script defer src="email-sender.js?v=3"></script>
 </head>
 <body>
 <header class="mast">
@@ -98,8 +98,8 @@
           <datalist id="from-aliases"></datalist>
         </label>
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
-          Reply-To (optional, e.g. Angle Center email)
-          <input id="reply-to-input" type="email" placeholder="anglecenter@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          Reply-To
+          <input id="reply-to-input" type="email" value="anglecenter@endicott.edu" placeholder="anglecenter@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
         </label>
       </div>
       <p class="sub" style="margin:0; font-size:13px;">Tip: To send <em>directly</em> from your delegated Angle Center address, add it under <strong>Gmail → Settings → Accounts → Send mail as</strong> on <code>tberbic@mail.endicott.edu</code>—it will appear in the From dropdown automatically.</p>
