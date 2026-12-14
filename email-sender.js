@@ -7,6 +7,20 @@
   let availableLists = [];
   let selectedLists = [];
   let selectedCount = 0;
+  let currentCampaignCode = '';
+
+  function ensureCampaignCode() {
+    if (currentCampaignCode) return currentCampaignCode;
+    const slug = ($('email-subject').value.trim() || 'campaign')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 28) || 'campaign';
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const rand = Math.random().toString(36).slice(2, 6);
+    currentCampaignCode = `email-${stamp}-${slug}-${rand}`.slice(0, 64);
+    return currentCampaignCode;
+  }
 
   const templates = {
     'spark-tank': {
@@ -207,7 +221,8 @@ Teo & The Angle Center Team`
           from: $('from-input').value.trim(),
           replyTo: $('reply-to-input').value.trim(),
           subject,
-          body
+          body,
+          campaignCode: ensureCampaignCode()
         })
       });
       const data = await res.json();
@@ -269,6 +284,21 @@ Teo & The Angle Center Team`
     } catch {
       $('ai-prompt-status').textContent = prompt;
     }
+  };
+
+  $('insert-tracked-link').onclick = () => {
+    const raw = $('track-url-input').value.trim();
+    if (!raw || !/^https:\/\//i.test(raw)) {
+      $('track-link-status').textContent = 'Enter a valid https:// URL to insert a tracked link.';
+      return;
+    }
+    const code = ensureCampaignCode();
+    const goBase = new URL('go.html', location.href).href;
+    const tracked = goBase + '?c=' + encodeURIComponent(code) + '&to=' + encodeURIComponent(raw);
+    const bodyEl = $('email-body');
+    const sep = bodyEl.value && !bodyEl.value.endsWith('\n') ? '\n\n' : '';
+    bodyEl.value = bodyEl.value + sep + tracked;
+    $('track-link-status').textContent = 'Inserted tracked link (' + code + '). Clicks will show in Past campaigns & Analytics.';
   };
 
   $('send-test').onclick = () => sendEmail('test');
