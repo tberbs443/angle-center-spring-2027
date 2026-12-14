@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script defer src="email-sender.js?v=4"></script>
+<script defer src="email-sender.js?v=5"></script>
 </head>
 <body>
 <header class="mast">
@@ -41,6 +41,7 @@
   <nav class="subtabs" aria-label="Outreach sections">
     <a href="outreach.html">Outreach overview</a>
     <a href="email-sender.html" aria-current="page">Email Sender</a>
+    <a href="past-campaigns.html">Past campaigns</a>
   </nav>
 
   <section class="card" id="key-card">
@@ -113,6 +114,12 @@
         Message
         <textarea id="email-body" rows="10" required placeholder="Write your email here..." style="padding:10px; border:1px solid var(--line); border-radius:6px; font:inherit; line-height:1.5;"></textarea>
       </label>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:4px;">
+        <input id="track-url-input" type="url" placeholder="https://tberbs443.github.io/angle-center-spring-2027/spark-tank.html" style="flex:1; min-width:220px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        <button type="button" id="insert-tracked-link">Insert tracked link</button>
+      </div>
+      <p id="track-link-status" class="sub" style="margin:0; font-size:13px;">Tracked links count clicks in <strong>Past campaigns</strong> and <strong>Analytics</strong>.</p>
     </div>
 
     <div style="display:flex; justify-content:space-between; gap:12px; padding-top:14px; margin-top:14px; border-top:1px solid var(--line);">

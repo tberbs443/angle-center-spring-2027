@@ -70,6 +70,13 @@ function isAuthorized(key) {
   return !!expected && key === expected;
 }
 
+function authorizeEmailSender() {
+  if (typeof setSendKey === 'function') setSendKey();
+  SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID') || EMAIL_SHEET_ID).getName();
+  const aliases = GmailApp.getAliases();
+  Logger.log('Authorized! Aliases: ' + JSON.stringify(aliases));
+}
+
 function doGet(e) {
   const params = (e && e.parameter) || {};
   const action = params.action || '';
@@ -82,6 +89,26 @@ function doGet(e) {
     try { aliases = GmailApp.getAliases(); } catch (_) {}
     const user = Session.getActiveUser().getEmail();
     return jsonOut({ ok: true, user, aliases });
+  }
+
+  if (action === 'campaigns') {
+    if (!isAuthorized(params.key || '')) {
+      return jsonOut({ ok: false, error: 'Invalid send key.' });
+    }
+    const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID') || EMAIL_SHEET_ID;
+    const ss = SpreadsheetApp.openById(spreadsheetId);
+    const logSheet = ss.getSheetByName('Sent Campaigns');
+    if (!logSheet) return jsonOut({ ok: true, campaigns: [] });
+    const rows = logSheet.getDataRange().getDisplayValues();
+    const campaigns = rows.slice(1).filter(r => r[0] || r[4]).map(r => ({
+      sentAt: r[0] || '',
+      from: r[1] || '',
+      lists: r[2] || '',
+      recipients: Number(r[3] || 0),
+      subject: r[4] || '',
+      campaignCode: r[5] || ''
+    })).reverse();
+    return jsonOut({ ok: true, campaigns });
   }
 
   const data = readEmailLists();
@@ -115,6 +142,7 @@ function doPost(e) {
   const body = String(payload.body || '').trim();
   const fromAlias = String(payload.from || '').trim();
   const replyTo = String(payload.replyTo || '').trim();
+  const campaignCode = String(payload.campaignCode || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80);
   const selectedLists = Array.isArray(payload.lists) ? payload.lists : [];
 
   if (!subject || !body) {
@@ -137,7 +165,27 @@ function doPost(e) {
       return jsonOut({ ok: true, mode: 'test', sentTo: me, from: options.from || me, count: 1 });
     }
 
-    const data = readEmailLists();
+    if (action === 'campaigns') {
+    if (!isAuthorized(params.key || '')) {
+      return jsonOut({ ok: false, error: 'Invalid send key.' });
+    }
+    const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID') || EMAIL_SHEET_ID;
+    const ss = SpreadsheetApp.openById(spreadsheetId);
+    const logSheet = ss.getSheetByName('Sent Campaigns');
+    if (!logSheet) return jsonOut({ ok: true, campaigns: [] });
+    const rows = logSheet.getDataRange().getDisplayValues();
+    const campaigns = rows.slice(1).filter(r => r[0] || r[4]).map(r => ({
+      sentAt: r[0] || '',
+      from: r[1] || '',
+      lists: r[2] || '',
+      recipients: Number(r[3] || 0),
+      subject: r[4] || '',
+      campaignCode: r[5] || ''
+    })).reverse();
+    return jsonOut({ ok: true, campaigns });
+  }
+
+  const data = readEmailLists();
     const recipients = getSelectedEmails(data.byName, selectedLists);
     if (!recipients.length) {
       return jsonOut({ ok: false, error: 'No recipients matched the selected lists.' });
@@ -154,14 +202,15 @@ function doPost(e) {
     let logSheet = data.ss.getSheetByName('Sent Campaigns');
     if (!logSheet) {
       logSheet = data.ss.insertSheet('Sent Campaigns');
-      logSheet.appendRow(['Sent At', 'From', 'Lists', 'Recipients', 'Subject']);
+      logSheet.appendRow(['Sent At', 'From', 'Lists', 'Recipients', 'Subject', 'Campaign Code']);
     }
     logSheet.appendRow([
       new Date().toISOString(),
       options.from || me,
       selectedLists.join(', '),
       recipients.length,
-      subject
+      subject,
+      campaignCode
     ]);
 
     return jsonOut({ ok: true, mode: 'send', from: options.from || me, count: recipients.length });

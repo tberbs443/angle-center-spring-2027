@@ -111,7 +111,11 @@
           }
 
           const tdLoc = document.createElement('td');
-          tdLoc.textContent = (meta && meta.location) ? meta.location : '—';
+          if (r.code.startsWith('email-')) {
+            tdLoc.textContent = (meta && meta.location) ? meta.location + ' · Email Link' : 'Email Link';
+          } else {
+            tdLoc.textContent = (meta && meta.location) ? meta.location : 'QR Code';
+          }
 
           const tdCount = document.createElement('td');
           tdCount.className = 'num';
