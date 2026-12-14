@@ -122,43 +122,50 @@ function doPost(e) {
   }
 
   const options = { name: 'The Angle Center' };
-  if (fromAlias && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromAlias)) {
+  let aliases = [];
+  try { aliases = GmailApp.getAliases(); } catch (_) {}
+  if (fromAlias && aliases.includes(fromAlias)) {
     options.from = fromAlias;
   }
   options.replyTo = (replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) ? replyTo : 'anglecenter@endicott.edu';
 
-  const me = Session.getActiveUser().getEmail();
-  if (mode === 'test') {
-    GmailApp.sendEmail(me, '[TEST] ' + subject, body, options);
-    return jsonOut({ ok: true, mode: 'test', sentTo: me, count: 1 });
-  }
+  let me = 'tberbic@mail.endicott.edu';
+  try { me = Session.getActiveUser().getEmail() || me; } catch (_) {}
+  try {
+    if (mode === 'test') {
+      GmailApp.sendEmail(me, '[TEST] ' + subject, body, options);
+      return jsonOut({ ok: true, mode: 'test', sentTo: me, from: options.from || me, count: 1 });
+    }
 
-  const data = readEmailLists();
-  const recipients = getSelectedEmails(data.byName, selectedLists);
-  if (!recipients.length) {
-    return jsonOut({ ok: false, error: 'No recipients matched the selected lists.' });
-  }
+    const data = readEmailLists();
+    const recipients = getSelectedEmails(data.byName, selectedLists);
+    if (!recipients.length) {
+      return jsonOut({ ok: false, error: 'No recipients matched the selected lists.' });
+    }
 
-  // Send in BCC batches of 45 to stay well within Gmail per-message limits.
-  const batchSize = 45;
-  for (let i = 0; i < recipients.length; i += batchSize) {
-    const batch = recipients.slice(i, i + batchSize);
-    const batchOpts = Object.assign({}, options, { bcc: batch.join(',') });
-    GmailApp.sendEmail(me, subject, body, batchOpts);
-  }
+    // Send in BCC batches of 45 to stay well within Gmail per-message limits.
+    const batchSize = 45;
+    for (let i = 0; i < recipients.length; i += batchSize) {
+      const batch = recipients.slice(i, i + batchSize);
+      const batchOpts = Object.assign({}, options, { bcc: batch.join(',') });
+      GmailApp.sendEmail(me, subject, body, batchOpts);
+    }
 
-  let logSheet = data.ss.getSheetByName('Sent Campaigns');
-  if (!logSheet) {
-    logSheet = data.ss.insertSheet('Sent Campaigns');
-    logSheet.appendRow(['Sent At', 'From', 'Lists', 'Recipients', 'Subject']);
-  }
-  logSheet.appendRow([
-    new Date().toISOString(),
-    options.from || me,
-    selectedLists.join(', '),
-    recipients.length,
-    subject
-  ]);
+    let logSheet = data.ss.getSheetByName('Sent Campaigns');
+    if (!logSheet) {
+      logSheet = data.ss.insertSheet('Sent Campaigns');
+      logSheet.appendRow(['Sent At', 'From', 'Lists', 'Recipients', 'Subject']);
+    }
+    logSheet.appendRow([
+      new Date().toISOString(),
+      options.from || me,
+      selectedLists.join(', '),
+      recipients.length,
+      subject
+    ]);
 
-  return jsonOut({ ok: true, mode: 'send', count: recipients.length });
+    return jsonOut({ ok: true, mode: 'send', from: options.from || me, count: recipients.length });
+  } catch (err) {
+    return jsonOut({ ok: false, error: err && err.message ? err.message : String(err) });
+  }
 }
