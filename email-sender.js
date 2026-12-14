@@ -83,11 +83,13 @@ Teo & The Angle Center Team`
       }
       $('key-status').textContent = 'Unlocked as ' + (data.user || 'tberbic@mail.endicott.edu') + '.';
       const dl = $('from-aliases');
-      dl.replaceChildren();
-      for (const alias of (data.aliases || [])) {
-        const opt = document.createElement('option');
-        opt.value = alias;
-        dl.append(opt);
+      if (dl) {
+        dl.replaceChildren();
+        for (const alias of (data.aliases || [])) {
+          const opt = document.createElement('option');
+          opt.value = alias;
+          dl.append(opt);
+        }
       }
     } catch {
       $('key-status').textContent = 'Could not verify Send Key right now.';
