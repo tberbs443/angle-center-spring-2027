@@ -93,10 +93,9 @@
     <div style="display:grid; gap:12px;">
       <div class="two">
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
-          From address
-          <select id="from-select" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
-            <option value="">tberbic@mail.endicott.edu (default)</option>
-          </select>
+          From address (leave blank for default, or type your Angle Center alias)
+          <input id="from-input" type="email" list="from-aliases" placeholder="tberbic@mail.endicott.edu (default)" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          <datalist id="from-aliases"></datalist>
         </label>
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
           Reply-To (optional, e.g. Angle Center email)

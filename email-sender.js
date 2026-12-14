@@ -82,17 +82,12 @@ Teo & The Angle Center Team`
         return;
       }
       $('key-status').textContent = 'Unlocked as ' + (data.user || 'tberbic@mail.endicott.edu') + '.';
-      const sel = $('from-select');
-      sel.replaceChildren();
-      const defOpt = document.createElement('option');
-      defOpt.value = '';
-      defOpt.textContent = (data.user || 'tberbic@mail.endicott.edu') + ' (default)';
-      sel.append(defOpt);
+      const dl = $('from-aliases');
+      dl.replaceChildren();
       for (const alias of (data.aliases || [])) {
         const opt = document.createElement('option');
         opt.value = alias;
-        opt.textContent = alias + ' (alias)';
-        sel.append(opt);
+        dl.append(opt);
       }
     } catch {
       $('key-status').textContent = 'Could not verify Send Key right now.';
@@ -128,7 +123,7 @@ Teo & The Angle Center Team`
       url.searchParams.set('refresh', Date.now());
       const res = await fetch(url, { cache: 'no-store', credentials: 'omit' });
       const data = await res.json();
-      availableLists = data.lists || [];
+      availableLists = [{ name: 'Test (Teo only)', count: 1 }, ...(data.lists || [])];
       wrap.replaceChildren();
       if (!availableLists.length) {
         wrap.textContent = 'No email lists found in the sheet.';
@@ -168,7 +163,7 @@ Teo & The Angle Center Team`
   }
 
   function renderPreview() {
-    const fromVal = $('from-select').value || $('from-select').options[0].textContent;
+    const fromVal = $('from-input').value.trim() || 'tberbic@mail.endicott.edu (default)';
     const replyVal = $('reply-to-input').value.trim() || 'Default';
     $('prev-from').textContent = fromVal;
     $('prev-reply-to').textContent = replyVal;
@@ -207,7 +202,7 @@ Teo & The Angle Center Team`
           key,
           mode,
           lists: selectedLists,
-          from: $('from-select').value,
+          from: $('from-input').value.trim(),
           replyTo: $('reply-to-input').value.trim(),
           subject,
           body

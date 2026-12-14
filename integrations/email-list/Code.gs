@@ -49,6 +49,11 @@ function readEmailLists() {
 function getSelectedEmails(byName, selectedNames) {
   const set = new Set();
   for (const name of (selectedNames || [])) {
+    if (name === 'Test (Teo only)') {
+      const me = Session.getActiveUser().getEmail() || 'tberbic@mail.endicott.edu';
+      set.add(me.toLowerCase());
+      continue;
+    }
     const arr = byName[name] || [];
     for (const email of arr) set.add(email);
   }
