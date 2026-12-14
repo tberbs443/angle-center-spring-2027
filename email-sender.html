@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script defer src="email-sender.js?v=6"></script>
+<script defer src="email-sender.js?v=7"></script>
 </head>
 <body>
 <header class="mast">
@@ -108,11 +108,11 @@
       <div class="two">
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
           CC (optional, comma-separated)
-          <input id="cc-input" type="text" placeholder="e.g. gdescham@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          <input id="cc-input" type="text" value="gdescham@endicott.edu, mlerebours@endicott.edu" placeholder="gdescham@endicott.edu, mlerebours@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
         </label>
         <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
           Also BCC (all list recipients are always BCC’d)
-          <input id="bcc-input" type="text" value="gdescham@endicott.edu" placeholder="gdescham@endicott.edu, marc@..." style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+          <input id="bcc-input" type="text" placeholder="Optional extra BCC emails" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
         </label>
       </div>
 
