@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Sender | Outreach | Angle Center Spring 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script defer src="email-sender.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="org">The Angle Center</p>
+    <h1>Email sender</h1>
+  </div>
+</header>
+<nav class="home-nav" aria-label="Spring plan">
+  <div class="wrap">
+    <a href="dashboard.html">Home</a>
+    <a href="goals.html">Goals</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="spark-tank.html">Spark Tank</a>
+    <a href="entrepreneurship-club.html">Entrepreneurship Club</a>
+    <a href="beyond-spark-tank.html">Other events</a>
+    <a href="outreach.html" aria-current="page">Outreach</a>
+    <a href="spring-calendar.html">Calendar</a>
+    <a href="long-view.html">Long View</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main class="program-main">
+
+  <nav class="program-nav" aria-label="Outreach sections" style="margin-bottom: 16px;">
+    <a href="outreach.html">Outreach overview</a>
+    <a href="email-sender.html" aria-current="page">Email Sender</a>
+  </nav>
+
+  <section class="card" id="key-card">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <div>
+        <h2 style="margin:0 0 4px;">Sender access</h2>
+        <p id="key-status" class="sub" style="margin:0;">Enter your Send Key once to unlock sending from this browser.</p>
+      </div>
+      <form id="key-form" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input id="send-key-input" type="password" placeholder="Paste Send Key" required style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        <button type="submit">Unlock</button>
+        <button type="button" id="key-clear" hidden>Lock</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Step 1: Pick your list -->
+  <section class="card" id="step-1">
+    <p class="tag">Step 1 of 3</p>
+    <h2>Pick your list</h2>
+    <p class="sub">Choose one or more lists from your Angle Center Email List sheet. Duplicate emails across lists are automatically merged so nobody gets two emails.</p>
+
+    <div id="list-choices" style="display:grid; gap:10px; margin:14px 0;">
+      <p style="color:var(--muted);">Loading lists from Google Sheets…</p>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--line);">
+      <div>
+        <strong id="recipient-count">0 unique recipients selected</strong>
+      </div>
+      <button type="button" id="to-step-2" disabled>Next: Write email →</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Template & Compose -->
+  <section class="card" id="step-2" hidden>
+    <p class="tag">Step 2 of 3</p>
+    <h2>Write or pick a template</h2>
+    <p class="sub">Start from a quick template, copy an AI prompt to draft it with a skill, or write your own.</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <button type="button" data-template="spark-tank">Spark Tank invite</button>
+      <button type="button" data-template="info-session">Info session reminder</button>
+      <button type="button" data-template="pop-up">Pop-up vendor call</button>
+      <button type="button" data-template="blank">Blank</button>
+      <button type="button" id="copy-ai-prompt" style="margin-left:auto;">Copy AI prompt</button>
+    </div>
+    <p id="ai-prompt-status" role="status" style="font-size:13px; color:var(--muted); margin:0 0 12px;"></p>
+
+    <div style="display:grid; gap:12px;">
+      <div class="two">
+        <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+          From address
+          <select id="from-select" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+            <option value="">tberbic@mail.endicott.edu (default)</option>
+          </select>
+        </label>
+        <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+          Reply-To (optional, e.g. Angle Center email)
+          <input id="reply-to-input" type="email" placeholder="anglecenter@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        </label>
+      </div>
+      <p class="sub" style="margin:0; font-size:13px;">Tip: To send <em>directly</em> from your delegated Angle Center address, add it under <strong>Gmail → Settings → Accounts → Send mail as</strong> on <code>tberbic@mail.endicott.edu</code>—it will appear in the From dropdown automatically.</p>
+
+      <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+        Subject
+        <input id="email-subject" required maxlength="200" placeholder="e.g. Pitch your idea at Spark Tank 2027" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+      </label>
+
+      <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+        Message
+        <textarea id="email-body" rows="10" required placeholder="Write your email here..." style="padding:10px; border:1px solid var(--line); border-radius:6px; font:inherit; line-height:1.5;"></textarea>
+      </label>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; gap:12px; padding-top:14px; margin-top:14px; border-top:1px solid var(--line);">
+      <button type="button" id="back-to-1">← Back to lists</button>
+      <button type="button" id="to-step-3">Next: Preview &amp; send →</button>
+    </div>
+  </section>
+
+  <!-- Step 3: Preview & Send -->
+  <section class="card" id="step-3" hidden>
+    <p class="tag">Step 3 of 3</p>
+    <h2>Preview &amp; send</h2>
+    <p class="sub">Double-check everything below. Send a test email to yourself first, then send to your selected lists.</p>
+
+    <div class="card" style="background:var(--bg); margin:12px 0; display:grid; gap:8px;">
+      <div style="font-size:13px; color:var(--muted);"><strong>From:</strong> <span id="prev-from">—</span></div>
+      <div style="font-size:13px; color:var(--muted);"><strong>Reply-To:</strong> <span id="prev-reply-to">—</span></div>
+      <div style="font-size:13px; color:var(--muted);"><strong>To:</strong> <span id="prev-audience">—</span></div>
+      <div style="font-size:16px; font-weight:600; padding-top:6px; border-top:1px solid var(--line);" id="prev-subject">—</div>
+      <pre id="prev-body" style="white-space:pre-wrap; font-family:inherit; font-size:14px; line-height:1.55; margin:4px 0 0;"></pre>
+    </div>
+
+    <p id="send-status" role="status" style="font-size:14px; font-weight:600; margin:10px 0;"></p>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--line);">
+      <button type="button" id="back-to-2">← Edit email</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="send-test">Send test to me</button>
+        <button type="button" id="send-live">Send to list</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>
