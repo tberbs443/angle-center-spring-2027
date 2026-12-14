@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script defer src="email-sender.js?v=5"></script>
+<script defer src="email-sender.js?v=6"></script>
 </head>
 <body>
 <header class="mast">
@@ -105,6 +105,17 @@
       </div>
       <p class="sub" style="margin:0; font-size:13px;">Tip: To send <em>directly</em> from your delegated Angle Center address, add it under <strong>Gmail → Settings → Accounts → Send mail as</strong> on <code>tberbic@mail.endicott.edu</code>—it will appear in the From dropdown automatically.</p>
 
+      <div class="two">
+        <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+          CC (optional, comma-separated)
+          <input id="cc-input" type="text" placeholder="e.g. gdescham@endicott.edu" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        </label>
+        <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
+          Also BCC (all list recipients are always BCC’d)
+          <input id="bcc-input" type="text" value="gdescham@endicott.edu" placeholder="gdescham@endicott.edu, marc@..." style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        </label>
+      </div>
+
       <label style="display:grid; gap:4px; font-size:14px; font-weight:600;">
         Subject
         <input id="email-subject" required maxlength="200" placeholder="e.g. Pitch your idea at Spark Tank 2027" style="padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
@@ -116,10 +127,11 @@
       </label>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:4px;">
-        <input id="track-url-input" type="url" placeholder="https://tberbs443.github.io/angle-center-spring-2027/spark-tank.html" style="flex:1; min-width:220px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        <input id="track-label-input" type="text" value="Fill out the Spark Tank interest form" placeholder="Link text (e.g. Sign up here)" style="flex:1; min-width:180px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
+        <input id="track-url-input" type="url" placeholder="https://docs.google.com/forms/..." style="flex:1.4; min-width:220px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit;">
         <button type="button" id="insert-tracked-link">Insert tracked link</button>
       </div>
-      <p id="track-link-status" class="sub" style="margin:0; font-size:13px;">Tracked links count clicks in <strong>Past campaigns</strong> and <strong>Analytics</strong>.</p>
+      <p id="track-link-status" class="sub" style="margin:0; font-size:13px;">Links are automatically tracked and hidden behind clean clickable text when sent.</p>
     </div>
 
     <div style="display:flex; justify-content:space-between; gap:12px; padding-top:14px; margin-top:14px; border-top:1px solid var(--line);">
@@ -137,7 +149,8 @@
     <div class="card" style="background:var(--bg); margin:12px 0; display:grid; gap:8px;">
       <div style="font-size:13px; color:var(--muted);"><strong>From:</strong> <span id="prev-from">—</span></div>
       <div style="font-size:13px; color:var(--muted);"><strong>Reply-To:</strong> <span id="prev-reply-to">—</span></div>
-      <div style="font-size:13px; color:var(--muted);"><strong>To:</strong> <span id="prev-audience">—</span></div>
+      <div style="font-size:13px; color:var(--muted);"><strong>CC:</strong> <span id="prev-cc">None</span></div>
+      <div style="font-size:13px; color:var(--muted);"><strong>BCC:</strong> <span id="prev-audience">—</span></div>
       <div style="font-size:16px; font-weight:600; padding-top:6px; border-top:1px solid var(--line);" id="prev-subject">—</div>
       <pre id="prev-body" style="white-space:pre-wrap; font-family:inherit; font-size:14px; line-height:1.55; margin:4px 0 0;"></pre>
     </div>
