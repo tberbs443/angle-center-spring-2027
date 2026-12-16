@@ -66,7 +66,7 @@ Teo & The Angle Center Team`
   };
 
   function getKey() {
-    return localStorage.getItem(KEY_STORAGE) || '';
+    return (localStorage.getItem(KEY_STORAGE) || '').trim();
   }
 
   function setStep(step) {
@@ -78,9 +78,13 @@ Teo & The Angle Center Team`
 
   async function loadMeta() {
     const key = getKey();
+    const inputEl = $('send-key-input');
+    const unlockBtn = $('key-form').querySelector('button[type="submit"]');
     if (!key) {
       $('key-status').textContent = 'Enter your Send Key once to unlock sending from this browser.';
       $('key-clear').hidden = true;
+      if (inputEl) inputEl.hidden = false;
+      if (unlockBtn) unlockBtn.hidden = false;
       return;
     }
     $('key-clear').hidden = false;
@@ -92,10 +96,16 @@ Teo & The Angle Center Team`
       const res = await fetch(url, { cache: 'no-store', credentials: 'omit' });
       const data = await res.json();
       if (!data.ok) {
-        $('key-status').textContent = 'Invalid Send Key. Check the key and try again.';
+        localStorage.removeItem(KEY_STORAGE);
+        $('key-clear').hidden = true;
+        if (inputEl) inputEl.hidden = false;
+        if (unlockBtn) unlockBtn.hidden = false;
+        $('key-status').textContent = 'Invalid Send Key. Paste your Send Key and click Unlock.';
         return;
       }
-      $('key-status').textContent = 'Unlocked as ' + (data.user || 'tberbic@mail.endicott.edu') + '.';
+      if (inputEl) inputEl.hidden = true;
+      if (unlockBtn) unlockBtn.hidden = true;
+      $('key-status').textContent = 'Unlocked for ' + ((data.aliases && data.aliases[0]) || data.user || 'tberbic@mail.endicott.edu') + ' (saved in this browser).';
       const dl = $('from-aliases');
       if (dl) {
         dl.replaceChildren();
