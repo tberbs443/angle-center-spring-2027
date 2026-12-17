@@ -21,11 +21,14 @@ async function load(ask=false){
   if(error)throw error;
   if(session?.user.id!==userId)return;
   if(editVersion!==startVersion){status("Local edits arrived while refreshing. Export your version before refreshing again.");return;}
-  const events=window.calendarPlan.validate(data.events);
+  let events=window.calendarPlan.validate(data.events);
+  let syncedWall=false;
+  try{if(!localStorage.getItem('angle-wall-cal-shared-v1')&&window.calendarPlan.mergeWallCalendar){events=window.calendarPlan.mergeWallCalendar(events);localStorage.setItem('angle-wall-cal-shared-v1','1');syncedWall=true;}}catch(e){}
   // Preserve the pre-login browser plan before loading shared state.
   if(!ready){try{localStorage.setItem('angle-before-shared-v1',JSON.stringify(window.calendarPlan.get()));}catch(e){}}
-  window.calendarPlan.replace(events);revision=data.revision;dirty=false;blocked=false;ready=true;
+  window.calendarPlan.replace(events);revision=data.revision;dirty=syncedWall;blocked=false;ready=true;
   window.calendarSharedActive=true;
+  if(syncedWall)setTimeout(persist,100);
   status('Shared plan · signed in as '+session.user.email+' · changes save for both of you.');
  }catch(e){ready=false;status('Could not load the shared plan. Check your connection and approved email, then Refresh. Browser edits are kept locally.');}
  finally{loading=false;}
